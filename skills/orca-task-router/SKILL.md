@@ -1,23 +1,34 @@
 ---
 name: orca-task-router
-description: Requires Orca. Route an incoming task to an appropriate project bot or worker, choosing an agent and effort level based on scope, risk, and data sensitivity. Use when coordinating Orca work.
+description: Requires Orca. Route incoming work to the responsible project bot or worker, then choose an agent and effort from risk, scope, data sensitivity, and available quota. Use before an Orca handoff or worker start.
 ---
 
 # Orca Task Router
 
-## Select the workspace
+## 1. Choose the owner
 
-1. Run `orca bot list` and inspect the current bot and project descriptions. Use the bot responsible for the relevant project; do not rely on a stale routing table.
-2. If no bot owns the project, start a worker from the coordinator in the correct workspace. If several projects are involved, split the task into independent scopes and keep the coordinator responsible for combining results.
-3. Include the objective, permitted changes, relevant paths, acceptance checks, and known approvals in the handoff. If an earlier attempt stopped, tell the worker to inspect current state before retrying.
+Run `orca bot list` and use the current bot and project descriptions. Send work to the bot responsible for that project. If no bot owns it, start a worker in the correct workspace from the coordinator. Split work that spans projects into separate scopes; the coordinator combines the results. When a bot's answer must return to the coordinator, send a question rather than a one-way handoff. Do not assign work to a bot whose responsibility is undefined.
 
-## Select the worker
+## 2. Choose the worker
 
-- Classify live customer messaging, production spend, access control, security, and migrations as high risk even when the edit is small.
-- Keep customer lists, credentials, and private business data with an agent and environment authorized for that data. Never send those contents to an untrusted external model.
-- Honor the user's requested agent, model, and effort limits. Otherwise select a capable agent according to the active Orca configuration and available quota. Check running workers before starting a duplicate.
-- For consequential code changes, arrange an independent review when the task permits it. Keep review scoped to the change and its observable behavior.
+Classify risk before size. A small production budget change or customer message is still high risk. Read the table from top to bottom and take the first matching row. If uncertain, use the more cautious row. Honor an explicit user choice of agent or model, and check the active Orca configuration before using the examples below.
 
-## Handoff and follow-up
+| Work | Examples | First choice | If unavailable |
+| --- | --- | --- | --- |
+| High risk or complex | Cross-module code, unknown failures, architecture, database changes, payroll, security, production spend, customer messages | Strongest approved reasoning agent, such as Claude Opus | Wait for capacity; do not silently downgrade |
+| Sensitive data or live access | Personal or customer data, live accounts, authenticated browser, agent-specific skills | Approved privacy-capable agent, such as Claude Sonnet for medium work or Claude Haiku for small work | Another agent approved for the data; never send it to an unapproved provider |
+| Scoped code | Known feature or fix, tests, refactor | Codex | Antigravity, then Claude Sonnet |
+| Reading and review | Large codebase review, analysis, UI draft, second opinion | Antigravity | Codex, then Claude Sonnet |
+| Simple, high-volume work | Summaries, logs, prose, translation, README, formatting | Configured low-cost text agent | Antigravity at low effort |
 
-Use Orca's current orchestration commands for the installed version. State the exact task scope and approval boundary. On failure, inspect whether the worker or its side effects are still active before any retry. Report the final outcome and remaining risks to the user.
+Cap worker, automation, and bot handoff effort at `medium` unless the user explicitly changes that limit. Apply the same cap to fallback workers. Check current quotas and running workers before dispatch; use Orca's account and worktree commands where available. Keep quota headroom, avoid duplicate work, and serialize an agent if its configured capacity requires it. Switch accounts only within an authorization already granted by the user. Do not spend reset credits without approval.
+
+Keep credentials, customer lists, and other private business data with an agent and environment authorized for that data. For large code work, split discovery, implementation, and review into bounded tasks. Use a different agent for the review when practical. For important changes involving live or sensitive data, a capable implementation agent can write the code while a stronger reasoning agent reviews only the diff. Recurring routine data entry may use the reading and review agent; customer messaging and production spend require an approved live-access agent.
+
+## 3. Handoff
+
+Use the orchestration commands supported by the installed Orca version. Include the objective, scope, acceptance checks, relevant paths, known approvals, selected agent, model, effort, and quota constraints. State the approval boundary accurately. A bot's default agent does not override the worker choice in the handoff. Reuse a suitable active worker instead of starting a duplicate.
+
+If a worker fails or its result cannot be verified, inspect whether it or its side effects are still active. Read current live state before retrying a partial production change. Retry once with a more capable eligible agent, following this progression where those agents are configured: low-cost text agent → Antigravity → Codex → Claude Sonnet → Claude Opus. Move from Claude Haiku to Sonnet. This progression never overrides the high-risk wait rule or data access restrictions.
+
+If the strongest required agent has no capacity, report that constraint and wait for the user's decision. Send routine scoped code to an available eligible alternative. Tell the user which task went to which bot and agent, then relay questions, approval requests, and results from the bot.

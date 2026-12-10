@@ -21,7 +21,7 @@ Alternatively, copy `skills/<skill>/` to `~/.claude/skills/<skill>/` or `~/.agen
 | [google-ad-auditor](skills/google-ad-auditor/SKILL.md) | Review Google Ads queries, recommendations, and budget constraints. |
 | [markdown-memory-vault](skills/markdown-memory-vault/SKILL.md) | Keep operational rules and decisions in Markdown. |
 | [meta-ad-scaler](skills/meta-ad-scaler/SKILL.md) | Evaluate Meta campaign scaling and audience overlap. |
-| [orca-task-router](skills/orca-task-router/SKILL.md) | Route work among Orca bots and workers. Requires Orca. |
+| [orca-task-router](skills/orca-task-router/SKILL.md) | Route Orca work by project, risk, data sensitivity, agent capacity, and effort limit. Requires Orca. |
 | [whatsapp-campaign](skills/whatsapp-campaign/SKILL.md) | Prepare and run consent-based WhatsApp campaign sessions. |
 
 ## Skills I use
