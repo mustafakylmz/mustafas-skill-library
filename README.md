@@ -31,6 +31,7 @@ These are third-party skills, **linked rather than copied**. An install command 
 | Skill | Purpose | Upstream | Install |
 | --- | --- | --- | --- |
 | caveman | Concise response style. | [JuliusBrussee/caveman](https://github.com/JuliusBrussee/caveman) | `npx skills add JuliusBrussee/caveman@caveman` |
+| ponytail | Smallest complete change; lazy senior dev mode (plus ponytail-review, -audit, -debt, -gain, -help). | [DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail) | `npx skills add dietrichgebert/ponytail` |
 | find-skills | Discover installable skills. | [vercel-labs/skills](https://github.com/vercel-labs/skills) | `npx skills add vercel-labs/skills@find-skills` |
 | api-design | REST API conventions. | [affaan-m/everything-claude-code](https://github.com/affaan-m/everything-claude-code) | `npx skills add affaan-m/everything-claude-code@api-design` |
 | design-system | Generate and audit design systems. | [affaan-m/everything-claude-code](https://github.com/affaan-m/everything-claude-code) | `npx skills add affaan-m/everything-claude-code@design-system` |
