@@ -17,8 +17,8 @@ Classify risk before size. A small production budget change or customer message 
 | --- | --- | --- | --- |
 | High risk or complex | Cross-module code, unknown failures, architecture, database changes, payroll, security, production spend, customer messages | Strongest approved reasoning agent, such as Claude Opus | Wait for capacity; do not silently downgrade |
 | Sensitive data or live access | Personal or customer data, live accounts, authenticated browser, agent-specific skills | Approved privacy-capable agent, such as Claude Sonnet for medium work or Claude Haiku for small work | Another agent approved for the data; never send it to an unapproved provider |
-| Scoped code | Known feature or fix, tests, refactor | Codex | Antigravity, then Claude Sonnet |
-| Reading and review | Large codebase review, analysis, UI draft, second opinion | Antigravity | Codex, then Claude Sonnet |
+| Scoped code | Known feature or fix, tests, refactor | Claude Sonnet at medium effort | Antigravity |
+| Reading and review | Large codebase review, analysis, UI draft, second opinion | Antigravity | Claude Sonnet |
 | Simple, high-volume work | Summaries, logs, prose, translation, README, formatting | Configured low-cost text agent | Antigravity at low effort |
 
 Cap worker, automation, and bot handoff effort at `medium` unless the user explicitly changes that limit. Apply the same cap to fallback workers. Check current quotas and running workers before dispatch; use Orca's account and worktree commands where available. Keep quota headroom, avoid duplicate work, and serialize an agent if its configured capacity requires it. Switch accounts only within an authorization already granted by the user. Do not spend reset credits without approval.
@@ -29,6 +29,6 @@ Keep credentials, customer lists, and other private business data with an agent 
 
 Use the orchestration commands supported by the installed Orca version. Include the objective, scope, acceptance checks, relevant paths, known approvals, selected agent, model, effort, and quota constraints. State the approval boundary accurately. A bot's default agent does not override the worker choice in the handoff. Reuse a suitable active worker instead of starting a duplicate.
 
-If a worker fails or its result cannot be verified, inspect whether it or its side effects are still active. Read current live state before retrying a partial production change. Retry once with a more capable eligible agent, following this progression where those agents are configured: low-cost text agent → Antigravity → Codex → Claude Sonnet → Claude Opus. Move from Claude Haiku to Sonnet. This progression never overrides the high-risk wait rule or data access restrictions.
+If a worker fails or its result cannot be verified, inspect whether it or its side effects are still active. Read current live state before retrying a partial production change. Retry once with a more capable eligible agent, following this progression where those agents are configured: low-cost text agent → Antigravity → Claude Sonnet → Claude Opus. Move from Claude Haiku to Sonnet. This progression never overrides the high-risk wait rule or data access restrictions.
 
 If the strongest required agent has no capacity, report that constraint and wait for the user's decision. Send routine scoped code to an available eligible alternative. Tell the user which task went to which bot and agent, then relay questions, approval requests, and results from the bot.
