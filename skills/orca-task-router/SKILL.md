@@ -25,6 +25,10 @@ Cap worker, automation, and bot handoff effort at `medium` unless the user expli
 
 Keep credentials, customer lists, and other private business data with an agent and environment authorized for that data. For large code work, split discovery, implementation, and review into bounded tasks. Use a different agent for the review when practical. For important changes involving live or sensitive data, a capable implementation agent can write the code while a stronger reasoning agent reviews only the diff. Recurring routine data entry may use the reading and review agent; customer messaging and production spend require an approved live-access agent.
 
+For any work that changes how an interface looks or is laid out, require a design skill the user has chosen, such as `impeccable`, without waiting to be asked each time. Pick an agent that can read that skill. In the handoff, name the skill, ask the worker to keep the existing theme, and have the report list the guides it used. Show visible changes to a live site to the user before publishing.
+
+For browser work, name the one approved browser tool in the handoff and rule out separately launched browsers when they cause problems on the user's machine. When a command-line agent takes a model name, check its output for a model-replacement warning; some tools fall back to another model without failing.
+
 ## 3. Handoff
 
 Use the orchestration commands supported by the installed Orca version. Include the objective, scope, acceptance checks, relevant paths, known approvals, selected agent, model, effort, and quota constraints. State the approval boundary accurately. A bot's default agent does not override the worker choice in the handoff. Reuse a suitable active worker instead of starting a duplicate.
