@@ -46,6 +46,11 @@ These are third-party skills, **linked rather than copied**. An install command 
 | make-interfaces-feel-better | Polish interface details. | [jakubkrehel/make-interfaces-feel-better](https://github.com/jakubkrehel/make-interfaces-feel-better) | `npx skills add jakubkrehel/make-interfaces-feel-better@make-interfaces-feel-better` |
 | frontend-a11y | Accessible React and Next.js UI patterns. | [affaan-m/everything-claude-code](https://github.com/affaan-m/everything-claude-code) | `npx skills add affaan-m/everything-claude-code@frontend-a11y` |
 | frontend-design-direction | Product-specific frontend design direction. | [affaan-m/everything-claude-code](https://github.com/affaan-m/everything-claude-code) | `npx skills add affaan-m/everything-claude-code@frontend-design-direction` |
+| ego-browser | Browser automation in a browser shared with the agent. | [citrolabs/ego-lite](https://github.com/citrolabs/ego-lite) | `npx skills add citrolabs/ego-lite@ego-browser` |
+| graphify | Query a codebase as a knowledge graph. | [Graphify-Labs/graphify](https://github.com/Graphify-Labs/graphify) | `npx skills add Graphify-Labs/graphify@graphify` |
+| hallmark | Design new pages that do not look generated. | [Nutlope/hallmark](https://github.com/Nutlope/hallmark) | `npx skills add Nutlope/hallmark@hallmark` |
+| taste-skill (design-taste-frontend) | Anti-slop frontend design for company websites. | [Leonxlnx/taste-skill](https://github.com/Leonxlnx/taste-skill) | `npx skills add Leonxlnx/taste-skill@design-taste-frontend` |
+| orca-cli, orca-computer-use, orchestration | Drive Orca from an agent. Requires Orca. | [stablyai/orca](https://github.com/stablyai/orca/tree/main/skills) | `npx skills add stablyai/orca` |
 | uipro | Searchable UI design reference. | Unconfirmed | — |
 
 The `impeccable` skill appears in both source projects; it is listed once.
